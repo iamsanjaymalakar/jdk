@@ -4650,7 +4650,7 @@ public class ConcurrentHashMap<K extends @NonNull Object,V extends @NonNull Obje
         }
 
         @Pure
-        public final boolean containsAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public final boolean containsAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             if (c != this) {
                 for (Object e : c) {
                     if (e == null || !contains(e))
@@ -4662,7 +4662,7 @@ public class ConcurrentHashMap<K extends @NonNull Object,V extends @NonNull Obje
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             if (c == null) throw new NullPointerException();
             boolean modified = false;
             // Use (c instanceof Set) as a hint that lookup in c is as
@@ -4686,7 +4686,7 @@ public class ConcurrentHashMap<K extends @NonNull Object,V extends @NonNull Obje
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public final boolean retainAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public final boolean retainAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             if (c == null) throw new NullPointerException();
             boolean modified = false;
             for (Iterator<E> it = iterator(); it.hasNext();) {
@@ -4895,7 +4895,7 @@ public class ConcurrentHashMap<K extends @NonNull Object,V extends @NonNull Obje
             throw new UnsupportedOperationException();
         }
 
-        @Override public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        @Override public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             if (c == null) throw new NullPointerException();
             boolean modified = false;
             for (Iterator<V> it = iterator(); it.hasNext();) {

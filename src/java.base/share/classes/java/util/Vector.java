@@ -960,7 +960,7 @@ public class Vector<E extends @MustCallUnknown Object>
      * @throws NullPointerException if the specified collection is null
      */
     @Pure
-    public synchronized boolean containsAll(@GuardSatisfied Vector<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness Object> c) {
+    public synchronized boolean containsAll(@GuardSatisfied Vector<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return super.containsAll(c);
     }
 
@@ -1015,7 +1015,7 @@ public class Vector<E extends @MustCallUnknown Object>
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@Shrinkable @GuardSatisfied @CanShrink Vector<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean removeAll(@Shrinkable @GuardSatisfied @CanShrink Vector<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         Objects.requireNonNull(c);
         return bulkRemove(e -> c.contains(e));
     }
@@ -1041,7 +1041,7 @@ public class Vector<E extends @MustCallUnknown Object>
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink Vector<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink Vector<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         Objects.requireNonNull(c);
         return bulkRemove(e -> !c.contains(e));
     }

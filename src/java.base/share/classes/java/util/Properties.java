@@ -34,6 +34,7 @@ import org.checkerframework.checker.modifiability.qual.PolyShrinkable;
 import org.checkerframework.checker.modifiability.qual.Replaceable;
 import org.checkerframework.checker.modifiability.qual.Shrinkable;
 import org.checkerframework.checker.modifiability.qual.Ungrowable;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nullness.qual.KeyFor;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -1471,7 +1472,7 @@ public class Properties extends Hashtable<Object,Object> {
 
         @Override
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
             return entrySet.containsAll(c);
         }
 
@@ -1496,14 +1497,14 @@ public class Properties extends Hashtable<Object,Object> {
         @Override
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> c) {
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
             return entrySet.removeAll(c);
         }
 
         @Override
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> c) {
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
             return entrySet.retainAll(c);
         }
 

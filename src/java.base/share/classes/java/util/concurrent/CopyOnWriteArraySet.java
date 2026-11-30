@@ -310,7 +310,7 @@ public class CopyOnWriteArraySet<E extends @MustCallUnknown Object> extends Abst
      * @see #contains(Object)
      */
     @Pure
-    public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {
+    public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return (c instanceof Set)
             ? compareSets(al.getArray(), (Set<?>) c) >= 0
             : al.containsAll(c);
@@ -389,7 +389,7 @@ public class CopyOnWriteArraySet<E extends @MustCallUnknown Object> extends Abst
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@Shrinkable CopyOnWriteArraySet<E> this, Collection<? extends @NonNull @UnknownSignedness Object> c) {
+    public boolean removeAll(@Shrinkable CopyOnWriteArraySet<E> this, Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
         return al.removeAll(c);
     }
 
@@ -414,7 +414,7 @@ public class CopyOnWriteArraySet<E extends @MustCallUnknown Object> extends Abst
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean retainAll(@Shrinkable CopyOnWriteArraySet<E> this, Collection<? extends @NonNull @UnknownSignedness Object> c) {
+    public boolean retainAll(@Shrinkable CopyOnWriteArraySet<E> this, Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
         return al.retainAll(c);
     }
 

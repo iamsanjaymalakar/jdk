@@ -1435,18 +1435,18 @@ public class LinkedList<E extends @MustCallUnknown Object>
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<?> c) {
+        public boolean retainAll(Collection<? extends @MustCallUnknown Object> c) {
             return rlist.retainAll(c);
         }
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<?> c) {
+        public boolean removeAll(Collection<? extends @MustCallUnknown Object> c) {
             return rlist.removeAll(c);
         }
 
         @Pure
-        public boolean containsAll(Collection<?> c) {
+        public boolean containsAll(Collection<? extends @MustCallUnknown Object> c) {
             return rlist.containsAll(c);
         }
 

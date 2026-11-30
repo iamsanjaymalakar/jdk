@@ -787,7 +787,7 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
      * @see #contains(Object)
      */
     @Pure
-    public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {
+    public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         Object[] es = getArray();
         int len = es.length;
         for (Object e : c) {
@@ -815,7 +815,7 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@Shrinkable @CanShrink CopyOnWriteArrayList<E> this, Collection<? extends @NonNull @UnknownSignedness Object> c) {
+    public boolean removeAll(@Shrinkable @CanShrink CopyOnWriteArrayList<E> this, Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
         Objects.requireNonNull(c);
         return bulkRemove(e -> c.contains(e));
     }
@@ -838,7 +838,7 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink CopyOnWriteArrayList<E> this, Collection<? extends @NonNull @UnknownSignedness Object> c) {
+    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink CopyOnWriteArrayList<E> this, Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
         Objects.requireNonNull(c);
         return bulkRemove(e -> !c.contains(e));
     }
@@ -1492,7 +1492,7 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
         }
 
         @Pure
-        public boolean containsAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public boolean containsAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             final Object[] es;
             final int offset;
             final int size;
@@ -1790,14 +1790,14 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public boolean removeAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             Objects.requireNonNull(c);
             return bulkRemove(e -> c.contains(e));
         }
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @NonNull @UnknownSignedness Object> c) {
+        public boolean retainAll(Collection<? extends @NonNull @UnknownSignedness @MustCallUnknown Object> c) {
             Objects.requireNonNull(c);
             return bulkRemove(e -> !c.contains(e));
         }
@@ -2063,7 +2063,7 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
         }
 
         @Pure
-        public boolean containsAll(Collection<?> c) {
+        public boolean containsAll(Collection<? extends @MustCallUnknown Object> c) {
             return base.containsAll(c);
         }
 
@@ -2118,13 +2118,13 @@ public class CopyOnWriteArrayList<E extends @MustCallUnknown Object>
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<?> c) {
+        public boolean removeAll(Collection<? extends @MustCallUnknown Object> c) {
             return base.removeAll(c);
         }
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<?> c) {
+        public boolean retainAll(Collection<? extends @MustCallUnknown Object> c) {
             return base.retainAll(c);
         }
 

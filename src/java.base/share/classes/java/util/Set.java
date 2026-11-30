@@ -347,7 +347,7 @@ public interface Set<E extends @MustCallUnknown Object> extends Collection<E> {
      * @see    #contains(Object)
      */
     @Pure
-    boolean containsAll(@MaybeModifiable @GuardSatisfied Set<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness Object> c);
+    boolean containsAll(@MaybeModifiable @GuardSatisfied Set<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Adds all of the elements in the specified collection to this set if
@@ -399,7 +399,7 @@ public interface Set<E extends @MustCallUnknown Object> extends Collection<E> {
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean retainAll(@Shrinkable @GuardSatisfied Set<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean retainAll(@Shrinkable @GuardSatisfied Set<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Removes from this set all of its elements that are contained in the
@@ -424,7 +424,7 @@ public interface Set<E extends @MustCallUnknown Object> extends Collection<E> {
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied Set<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied Set<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Removes all of the elements from this set (optional operation).
@@ -798,7 +798,7 @@ public interface Set<E extends @MustCallUnknown Object> extends Collection<E> {
      */
     @SuppressWarnings("unchecked")
     @SideEffectFree
-    static <E extends Object> @Unmodifiable @PolyNonEmpty Set<E> copyOf(@MaybeModifiable @PolyNonEmpty Collection<? extends E> coll) {
+    static <E extends @MustCallUnknown Object> @Unmodifiable @PolyNonEmpty @NotOwningCollection Set<E> copyOf(@MaybeModifiable @PolyNonEmpty Collection<? extends E> coll) {
         if (coll instanceof ImmutableCollections.AbstractImmutableSet) {
             return (Set<E>)coll;
         } else if (coll.isEmpty()) { // Implicit nullcheck of coll

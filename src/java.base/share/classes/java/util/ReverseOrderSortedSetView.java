@@ -25,6 +25,7 @@
 
 package java.util;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Pure;
@@ -151,7 +152,7 @@ class ReverseOrderSortedSetView<E> implements SortedSet<E> {
     }
 
     @Pure
-    public boolean containsAll(Collection<?> c) {
+    public boolean containsAll(Collection<? extends @MustCallUnknown Object> c) {
         return base.containsAll(c);
     }
 
@@ -168,12 +169,12 @@ class ReverseOrderSortedSetView<E> implements SortedSet<E> {
         return base.remove(o);
     }
 
-    public boolean removeAll(Collection<?> c) {
+    public boolean removeAll(Collection<? extends @MustCallUnknown Object> c) {
         return base.removeAll(c);
     }
 
     // copied from AbstractCollection
-    public boolean retainAll(Collection<?> c) {
+    public boolean retainAll(Collection<? extends @MustCallUnknown Object> c) {
         return base.retainAll(c);
     }
 

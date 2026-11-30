@@ -1028,7 +1028,7 @@ public class SynchronousQueue<E extends @NonNull @MustCallUnknown Object> extend
      * @return {@code false} unless given collection is empty
      */
     @Pure
-    public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {
+    public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return c.isEmpty();
     }
 
@@ -1041,7 +1041,7 @@ public class SynchronousQueue<E extends @NonNull @MustCallUnknown Object> extend
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@Shrinkable @CanShrink SynchronousQueue<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean removeAll(@Shrinkable @CanShrink SynchronousQueue<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return false;
     }
 
@@ -1054,7 +1054,7 @@ public class SynchronousQueue<E extends @NonNull @MustCallUnknown Object> extend
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean retainAll(@GuardSatisfied @Shrinkable @CanShrink SynchronousQueue<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean retainAll(@GuardSatisfied @Shrinkable @CanShrink SynchronousQueue<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return false;
     }
 

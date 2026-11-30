@@ -963,7 +963,7 @@ public class ArrayList<E extends @MustCallUnknown Object> extends AbstractList<E
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@Shrinkable @CanShrink ArrayList<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean removeAll(@Shrinkable @CanShrink ArrayList<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return batchRemove(c, false, 0, size);
     }
 
@@ -985,7 +985,7 @@ public class ArrayList<E extends @MustCallUnknown Object> extends AbstractList<E
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink ArrayList<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean retainAll(@Shrinkable @GuardSatisfied @CanShrink ArrayList<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         return batchRemove(c, true, 0, size);
     }
 
@@ -1412,13 +1412,13 @@ public class ArrayList<E extends @MustCallUnknown Object> extends AbstractList<E
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> c) {
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
             return batchRemove(c, false);
         }
 
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> c) {
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
             return batchRemove(c, true);
         }
 

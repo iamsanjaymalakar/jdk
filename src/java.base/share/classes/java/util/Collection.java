@@ -555,7 +555,7 @@ public interface Collection<E extends @MustCallUnknown Object> extends Iterable<
      * @see    #contains(Object)
      */
     @Pure
-    boolean containsAll(@MaybeModifiable @GuardSatisfied Collection<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness Object> c);
+    boolean containsAll(@MaybeModifiable @GuardSatisfied Collection<E> this, @GuardSatisfied Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Adds all of the elements in the specified collection to this collection
@@ -586,7 +586,7 @@ public interface Collection<E extends @MustCallUnknown Object> extends Iterable<
     @CreatesCollectionObligation
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean addAll(@Growable @GuardSatisfied @OwningCollection Collection<E> this, @OwningCollection Collection<@MustCallUnknown ? extends @MustCallUnknown E> c);
+    boolean addAll(@Growable @GuardSatisfied @OwningCollection Collection<E> this, @OwningCollection Collection<? extends E> c);
     /**
      * Removes all of this collection's elements that are also contained in the
      * specified collection (optional operation).  After this call returns,
@@ -612,7 +612,7 @@ public interface Collection<E extends @MustCallUnknown Object> extends Iterable<
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink @OwningCollectionWithoutObligation Collection<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink @OwningCollectionWithoutObligation Collection<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
     /**
      * Removes all of the elements of this collection that satisfy the given
      * predicate.  Errors or runtime exceptions thrown during iteration or by
@@ -674,7 +674,7 @@ public interface Collection<E extends @MustCallUnknown Object> extends Iterable<
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean retainAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink @OwningCollectionWithoutObligation Collection<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean retainAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink @OwningCollectionWithoutObligation Collection<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
     /**
      * Removes all of the elements from this collection (optional operation).
      * The collection will be empty after this method returns.

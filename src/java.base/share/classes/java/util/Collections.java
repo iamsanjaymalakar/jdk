@@ -425,7 +425,7 @@ public class Collections {
      * @see    List#reversed List.reversed
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static void reverse(@IteratorPolyMod @Replaceable @GuardSatisfied List<?> list) {
+    public static void reverse(@IteratorPolyMod @Replaceable @GuardSatisfied List<? extends @MustCallUnknown Object> list) {
         int size = list.size();
         if (size < REVERSE_THRESHOLD || list instanceof RandomAccess) {
             for (int i=0, mid=size>>1, j=size-1; i<mid; i++, j--)
@@ -472,7 +472,7 @@ public class Collections {
      * @throws UnsupportedOperationException if the specified list or
      *         its list-iterator does not support the {@code set} operation.
      */
-    public static void shuffle(@IteratorPolyMod @Replaceable @GuardSatisfied List<?> list) {
+    public static void shuffle(@IteratorPolyMod @Replaceable @GuardSatisfied List<? extends @MustCallUnknown Object> list) {
         Random rnd = r;
         if (rnd == null)
             r = rnd = new Random(); // harmless race.
@@ -495,7 +495,7 @@ public class Collections {
      * @throws UnsupportedOperationException if the specified list or its
      *         list-iterator does not support the {@code set} operation.
      */
-    public static void shuffle(@IteratorPolyMod @Replaceable List<?> list, Random rnd) {
+    public static void shuffle(@IteratorPolyMod @Replaceable List<? extends @MustCallUnknown Object> list, Random rnd) {
         shuffle(list, (RandomGenerator) rnd);
     }
 
@@ -524,7 +524,7 @@ public class Collections {
      * @since 21
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static void shuffle(@IteratorPolyMod @Replaceable @GuardSatisfied List<?> list, RandomGenerator rnd) {
+    public static void shuffle(@IteratorPolyMod @Replaceable @GuardSatisfied List<? extends @MustCallUnknown Object> list, RandomGenerator rnd) {
         int size = list.size();
         if (size < SHUFFLE_THRESHOLD || list instanceof RandomAccess) {
             for (int i=size; i>1; i--)
@@ -562,7 +562,7 @@ public class Collections {
      * @since 1.4
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public static void swap(@Replaceable @GuardSatisfied List<?> list, int i, int j) {
+    public static void swap(@Replaceable @GuardSatisfied List<? extends @MustCallUnknown Object> list, int i, int j) {
         // instead of using a raw type here, it's possible to capture
         // the wildcard but it will require a call to a supplementary
         // private method
@@ -591,7 +591,7 @@ public class Collections {
      * @throws UnsupportedOperationException if the specified list or its
      *         list-iterator does not support the {@code set} operation.
      */
-    public static <T> void fill(@IteratorPolyMod @Replaceable @GuardSatisfied @OwningCollectionWithoutObligation List<? super T> list, T obj) {
+    public static <T extends @MustCallUnknown Object> void fill(@IteratorPolyMod @Replaceable @GuardSatisfied @OwningCollectionWithoutObligation List<? super T> list, T obj) {
         int size = list.size();
 
         if (size < FILL_THRESHOLD || list instanceof RandomAccess) {
@@ -624,7 +624,7 @@ public class Collections {
      * @throws UnsupportedOperationException if the destination list's
      *         list-iterator does not support the {@code set} operation.
      */
-    public static <T> void copy(@IteratorPolyMod @Replaceable @OwningCollectionWithoutObligation List<? super T> dest, @MaybeModifiable List<? extends T> src) {
+    public static <T extends @MustCallUnknown Object> void copy(@IteratorPolyMod @Replaceable @OwningCollectionWithoutObligation List<? super T> dest, @MaybeModifiable List<? extends T> src) {
         int srcSize = src.size();
         if (srcSize > dest.size())
             throw new IndexOutOfBoundsException("Source does not fit in dest");
@@ -852,7 +852,7 @@ public class Collections {
      *         its list-iterator does not support the {@code set} operation.
      * @since 1.4
      */
-    public static void rotate(@IteratorPolyMod @Replaceable @GuardSatisfied List<?> list, int distance) {
+    public static void rotate(@IteratorPolyMod @Replaceable @GuardSatisfied List<? extends @MustCallUnknown Object> list, int distance) {
         if (list instanceof RandomAccess || list.size() < ROTATE_THRESHOLD)
             rotate1(list, distance);
         else
@@ -918,7 +918,7 @@ public class Collections {
      */
     @SideEffectsOnly("#1")
     @DoesNotUnrefineReceiver("modifiability")
-    public static <T> boolean replaceAll(@IteratorPolyMod @Replaceable @OwningCollectionWithoutObligation List<T> list, @Nullable T oldVal, T newVal) {
+    public static <T extends @MustCallUnknown Object> boolean replaceAll(@IteratorPolyMod @Replaceable @OwningCollectionWithoutObligation List<T> list, @Nullable T oldVal, T newVal) {
         boolean result = false;
         int size = list.size();
         if (size < REPLACEALL_THRESHOLD || list instanceof RandomAccess) {
@@ -980,7 +980,7 @@ public class Collections {
      */
     @Pure
     @StaticallyExecutable
-    public static @GTENegativeOne int indexOfSubList(@MaybeModifiable @GuardSatisfied List<?> source, @GuardSatisfied List<?> target) {
+    public static @GTENegativeOne int indexOfSubList(@MaybeModifiable @GuardSatisfied List<? extends @MustCallUnknown Object> source, @GuardSatisfied List<? extends @MustCallUnknown Object> target) {
         int sourceSize = source.size();
         int targetSize = target.size();
         int maxCandidate = sourceSize - targetSize;
@@ -1035,7 +1035,7 @@ public class Collections {
      */
     @Pure
     @StaticallyExecutable
-    public static @GTENegativeOne int lastIndexOfSubList(@MaybeModifiable @GuardSatisfied List<?> source, @GuardSatisfied List<?> target) {
+    public static @GTENegativeOne int lastIndexOfSubList(@MaybeModifiable @GuardSatisfied List<? extends @MustCallUnknown Object> source, @GuardSatisfied List<? extends @MustCallUnknown Object> target) {
         int sourceSize = source.size();
         int targetSize = target.size();
         int maxCandidate = sourceSize - targetSize;
@@ -1176,7 +1176,7 @@ public class Collections {
         }
 
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             return c.containsAll(coll);
         }
         @SideEffectsOnly("this")
@@ -1186,12 +1186,12 @@ public class Collections {
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             throw new UnsupportedOperationException();
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             throw new UnsupportedOperationException();
         }
         @SideEffectsOnly("this")
@@ -2150,7 +2150,7 @@ public class Collections {
              * when o is a Map.Entry, and calls o.setValue.
              */
             @Pure
-            public boolean containsAll(Collection<? extends @UnknownSignedness Object> coll) {
+            public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
                 for (Object e : coll) {
                     if (!contains(e)) // Invokes safe contains() above
                         return false;
@@ -2611,7 +2611,7 @@ public class Collections {
         }
 
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             synchronized (mutex) {return c.containsAll(coll);}
         }
         @SideEffectsOnly("this")
@@ -2621,12 +2621,12 @@ public class Collections {
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             synchronized (mutex) {return c.removeAll(coll);}
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             synchronized (mutex) {return c.retainAll(coll);}
         }
         @SideEffectsOnly("this")
@@ -3770,17 +3770,17 @@ public class Collections {
         public void clear()                        {        c.clear(); }
 
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             return c.containsAll(coll);
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             return c.removeAll(coll);
         }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> coll) {
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> coll) {
             return c.retainAll(coll);
         }
 
@@ -4679,7 +4679,7 @@ public class Collections {
              * method senses when o is a Map.Entry, and calls o.setValue.
              */
             @Pure
-            public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {
+            public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
                 for (Object o : c)
                     if (!contains(o)) // Invokes safe contains() above
                         return false;
@@ -4697,12 +4697,12 @@ public class Collections {
 
             @SideEffectsOnly("this")
             @DoesNotUnrefineReceiver("modifiability")
-            public boolean removeAll(Collection<? extends @UnknownSignedness Object> c) {
+            public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
                 return batchRemove(c, false);
             }
             @SideEffectsOnly("this")
             @DoesNotUnrefineReceiver("modifiability")
-            public boolean retainAll(Collection<? extends @UnknownSignedness Object> c) {
+            public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
                 return batchRemove(c, true);
             }
             private boolean batchRemove(Collection<?> c, boolean complement) {
@@ -5246,7 +5246,7 @@ public class Collections {
         @EnsuresNonEmptyIf(result = true, expression = "this")
         public boolean contains(@UnknownSignedness Object obj) {return false;}
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) { return c.isEmpty(); }
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) { return c.isEmpty(); }
 
         public @PolyNull @PolySigned Object[] toArray(Collections.EmptySet<@PolyNull @PolySigned E> this) { return new Object[0]; }
 
@@ -5389,7 +5389,7 @@ public class Collections {
         @EnsuresNonEmptyIf(result = true, expression = "this")
         public boolean contains(@UnknownSignedness Object obj) {return false;}
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) { return c.isEmpty(); }
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) { return c.isEmpty(); }
 
         public @PolyNull @PolySigned Object[] toArray(Collections.EmptyList<@PolyNull @PolySigned E> this) { return new Object[0]; }
 
@@ -6429,7 +6429,7 @@ public class Collections {
      * @throws NullPointerException if {@code c} is null
      * @since 1.5
      */
-    public static @NonNegative int frequency(@MaybeModifiable Collection<?> c, @Nullable Object o) {
+    public static @NonNegative int frequency(@MaybeModifiable Collection<? extends @MustCallUnknown Object> c, @Nullable Object o) {
         int result = 0;
         if (o == null) {
             for (Object e : c)
@@ -6481,7 +6481,7 @@ public class Collections {
      * (<a href="Collection.html#optional-restrictions">optional</a>)
      * @since 1.5
      */
-    public static boolean disjoint(@MaybeModifiable Collection<?> c1, @MaybeModifiable Collection<?> c2) {
+    public static boolean disjoint(@MaybeModifiable Collection<? extends @MustCallUnknown Object> c1, @MaybeModifiable Collection<? extends @MustCallUnknown Object> c2) {
         // The collection to be used for contains(). Preference is given to
         // the collection who's contains() has lower O() complexity.
         Collection<?> contains = c2;
@@ -6646,13 +6646,13 @@ public class Collections {
         @Pure
         public boolean equals(@Nullable Object o)   { return o == this || s.equals(o); }
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) {return s.containsAll(c);}
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {return s.containsAll(c);}
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> c)   {return s.removeAll(c);}
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c)   {return s.removeAll(c);}
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> c)   {return s.retainAll(c);}
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c)   {return s.retainAll(c);}
         // addAll is the only inherited implementation
 
         // Override default methods in Collection
@@ -6794,7 +6794,7 @@ public class Collections {
      * @return the queue
      * @since  1.6
      */
-    public static <T> @PolyGrowShrink @PolyModifiable @PolyNonEmpty Queue<T> asLifoQueue(@PolyGrowShrink @PolyModifiable @PolyNonEmpty Deque<T> deque) {
+    public static <T extends @MustCallUnknown Object> @PolyGrowShrink @PolyModifiable @PolyNonEmpty @NotOwningCollection Queue<@PolyMustCall T> asLifoQueue(@PolyGrowShrink @PolyModifiable @PolyNonEmpty Deque<@PolyMustCall T> deque) {
         return new AsLIFOQueue<>(Objects.requireNonNull(deque));
     }
 
@@ -6838,13 +6838,13 @@ public class Collections {
         public <T> T[] toArray(IntFunction<T[]> f)  { return q.toArray(f); }
         public String toString()                    { return q.toString(); }
         @Pure
-        public boolean containsAll(Collection<? extends @UnknownSignedness Object> c) { return q.containsAll(c); }
+        public boolean containsAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) { return q.containsAll(c); }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<? extends @UnknownSignedness Object> c)   { return q.removeAll(c); }
+        public boolean removeAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c)   { return q.removeAll(c); }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<? extends @UnknownSignedness Object> c)   { return q.retainAll(c); }
+        public boolean retainAll(Collection<? extends @UnknownSignedness @MustCallUnknown Object> c)   { return q.retainAll(c); }
         // We use inherited addAll; forwarding addAll would be wrong
 
         // Override default methods in Collection

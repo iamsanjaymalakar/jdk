@@ -38,6 +38,7 @@ import org.checkerframework.checker.modifiability.qual.Replaceable;
 import org.checkerframework.checker.modifiability.qual.Shrinkable;
 import org.checkerframework.checker.modifiability.qual.Ungrowable;
 import org.checkerframework.checker.modifiability.qual.Unmodifiable;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmptyIf;
 import org.checkerframework.checker.nonempty.qual.NonEmpty;
 import org.checkerframework.checker.nullness.qual.EnsuresKeyFor;
@@ -1009,7 +1010,7 @@ public abstract class AbstractMap<K,V> implements Map<K,V> {
         @Pure
         public boolean contains(Object o) { return view().contains(o); }
         @Pure
-        public boolean containsAll(Collection<?> c) { return view().containsAll(c); }
+        public boolean containsAll(Collection<? extends @MustCallUnknown Object> c) { return view().containsAll(c); }
         public void forEach(Consumer<? super E> c) { view().forEach(c); }
         @Pure
         public boolean isEmpty() { return view().isEmpty(); }
@@ -1021,13 +1022,13 @@ public abstract class AbstractMap<K,V> implements Map<K,V> {
         public boolean remove(Object o) { return view().remove(o); }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean removeAll(Collection<?> c) { return view().removeAll(c); }
+        public boolean removeAll(Collection<? extends @MustCallUnknown Object> c) { return view().removeAll(c); }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
         public boolean removeIf(Predicate<? super E> filter) { return view().removeIf(filter); }
         @SideEffectsOnly("this")
         @DoesNotUnrefineReceiver("modifiability")
-        public boolean retainAll(Collection<?> c) { return view().retainAll(c); }
+        public boolean retainAll(Collection<? extends @MustCallUnknown Object> c) { return view().retainAll(c); }
         @Pure
         public int size() { return view().size(); }
         @SideEffectFree

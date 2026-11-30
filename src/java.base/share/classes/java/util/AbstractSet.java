@@ -182,7 +182,7 @@ public abstract class AbstractSet<E extends @MustCallUnknown Object> extends Abs
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    public boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied AbstractSet<E> this, Collection<? extends @UnknownSignedness Object> c) {
+    public boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied AbstractSet<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c) {
         Objects.requireNonNull(c);
         boolean modified = false;
 

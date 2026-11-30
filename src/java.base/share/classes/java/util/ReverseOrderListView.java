@@ -25,6 +25,7 @@
 
 package java.util;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nonempty.qual.EnsuresNonEmpty;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.common.value.qual.StaticallyExecutable;
@@ -210,7 +211,7 @@ class ReverseOrderListView<E> implements List<E> {
     }
 
     @Pure
-    public boolean containsAll(Collection<?> c) {
+    public boolean containsAll(Collection<? extends @MustCallUnknown Object> c) {
         return base.containsAll(c);
     }
 
@@ -274,7 +275,7 @@ class ReverseOrderListView<E> implements List<E> {
     }
 
     // copied from AbstractCollection
-    public boolean removeAll(Collection<?> c) {
+    public boolean removeAll(Collection<? extends @MustCallUnknown Object> c) {
         checkModifiable();
         Objects.requireNonNull(c);
         boolean modified = false;
@@ -289,7 +290,7 @@ class ReverseOrderListView<E> implements List<E> {
     }
 
     // copied from AbstractCollection
-    public boolean retainAll(Collection<?> c) {
+    public boolean retainAll(Collection<? extends @MustCallUnknown Object> c) {
         checkModifiable();
         Objects.requireNonNull(c);
         boolean modified = false;

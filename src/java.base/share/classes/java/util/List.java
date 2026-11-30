@@ -367,7 +367,7 @@ public interface List<E extends @MustCallUnknown Object> extends SequencedCollec
      * @see #contains(Object)
      */
     @Pure
-    boolean containsAll(@MaybeModifiable @GuardSatisfied List<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean containsAll(@MaybeModifiable @GuardSatisfied List<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Appends all of the elements in the specified collection to the end of
@@ -393,7 +393,7 @@ public interface List<E extends @MustCallUnknown Object> extends SequencedCollec
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
     @EnsuresNonEmptyIf(result = true, expression = "this")
-    boolean addAll(@Growable @GuardSatisfied @OwningCollection List<E> this, @OwningCollection Collection<@MustCallUnknown ? extends @MustCallUnknown E> c);
+    boolean addAll(@Growable @GuardSatisfied @OwningCollection List<E> this, @OwningCollection Collection<? extends E> c);
 
     /**
      * Inserts all of the elements in the specified collection into this
@@ -447,7 +447,7 @@ public interface List<E extends @MustCallUnknown Object> extends SequencedCollec
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink List<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean removeAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink List<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Retains only the elements in this list that are contained in the
@@ -471,7 +471,7 @@ public interface List<E extends @MustCallUnknown Object> extends SequencedCollec
      */
     @SideEffectsOnly("this")
     @DoesNotUnrefineReceiver("modifiability")
-    boolean retainAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink List<E> this, Collection<? extends @UnknownSignedness Object> c);
+    boolean retainAll(@IteratorPolyMod @Shrinkable @GuardSatisfied @CanShrink List<E> this, Collection<? extends @UnknownSignedness @MustCallUnknown Object> c);
 
     /**
      * Replaces each element of this list with the result of applying the

@@ -24,6 +24,8 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
+
 /**
  * Represents a function that accepts two arguments and produces a double-valued
  * result.  This is the {@code double}-producing primitive specialization for
@@ -39,7 +41,7 @@ package java.util.function;
  * @since 1.8
  */
 @FunctionalInterface
-public interface ToDoubleBiFunction<T, U> {
+public interface ToDoubleBiFunction<T extends @MustCallUnknown Object, U extends @MustCallUnknown Object> {
 
     /**
      * Applies this function to the given arguments.

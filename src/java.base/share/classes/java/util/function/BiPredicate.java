@@ -24,6 +24,8 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
+
 import java.util.Objects;
 
 /**
@@ -40,7 +42,7 @@ import java.util.Objects;
  * @since 1.8
  */
 @FunctionalInterface
-public interface BiPredicate<T, U> {
+public interface BiPredicate<T extends @MustCallUnknown Object, U extends @MustCallUnknown Object> {
 
     /**
      * Evaluates this predicate on the given arguments.

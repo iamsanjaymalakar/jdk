@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.Covariant;
 
@@ -46,7 +47,7 @@ import java.util.Objects;
 @AnnotatedFor({"lock", "nullness"})
 @Covariant(2)
 @FunctionalInterface
-public interface BiFunction<T, U, R> {
+public interface BiFunction<T extends @MustCallUnknown Object, U extends @MustCallUnknown Object, R> {
 
     /**
      * Applies this function to the given arguments.

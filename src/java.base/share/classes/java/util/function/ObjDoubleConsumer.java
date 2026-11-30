@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.framework.qual.AnnotatedFor;
 
 /**
@@ -43,7 +44,7 @@ import org.checkerframework.framework.qual.AnnotatedFor;
  */
 @AnnotatedFor({"lock", "nullness"})
 @FunctionalInterface
-public interface ObjDoubleConsumer<T> {
+public interface ObjDoubleConsumer<T extends @MustCallUnknown Object> {
 
     /**
      * Performs this operation on the given arguments.

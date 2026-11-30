@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.framework.qual.AnnotatedFor;
 import org.checkerframework.framework.qual.Covariant;
 
@@ -43,7 +44,7 @@ import java.util.Objects;
 @AnnotatedFor({"lock", "nullness"})
 @Covariant(1)
 @FunctionalInterface
-public interface Function<T, R> {
+public interface Function<T extends @MustCallUnknown Object, R> {
 
     /**
      * Applies this function to the given argument.
@@ -68,7 +69,7 @@ public interface Function<T, R> {
      *
      * @see #andThen(Function)
      */
-    default <V> Function<V, R> compose(Function<? super V, ? extends T> before) {
+    default <V extends @MustCallUnknown Object> Function<V, R> compose(Function<? super V, ? extends T> before) {
         Objects.requireNonNull(before);
         return (V v) -> apply(before.apply(v));
     }

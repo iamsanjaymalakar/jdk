@@ -24,6 +24,7 @@
  */
 package java.util.function;
 
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.checkerframework.framework.qual.AnnotatedFor;
@@ -42,7 +43,7 @@ import java.util.Objects;
  */
 @AnnotatedFor({"lock", "nullness"})
 @FunctionalInterface
-public interface Predicate<T> {
+public interface Predicate<T extends @MustCallUnknown Object> {
 
     /**
      * Evaluates this predicate on the given argument.
@@ -117,7 +118,7 @@ public interface Predicate<T> {
      * to {@link Objects#equals(Object, Object)}
      */
     @SideEffectFree
-    static <T> Predicate<T> isEqual(@Nullable Object targetRef) {
+    static <T extends @MustCallUnknown Object> Predicate<T> isEqual(@Nullable Object targetRef) {
         return (null == targetRef)
                 ? Objects::isNull
                 : object -> targetRef.equals(object);
@@ -139,7 +140,7 @@ public interface Predicate<T> {
      * @since 11
      */
     @SuppressWarnings("unchecked")
-    static <T> Predicate<T> not(Predicate<? super T> target) {
+    static <T extends @MustCallUnknown Object> Predicate<T> not(Predicate<? super T> target) {
         Objects.requireNonNull(target);
         return (Predicate<T>)target.negate();
     }

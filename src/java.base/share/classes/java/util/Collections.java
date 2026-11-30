@@ -183,7 +183,7 @@ public class Collections {
      * @see List#sort(Comparator)
      */
     @SideEffectsOnly("#1")
-    public static <T extends Comparable<? super T>> void sort(@IteratorPolyMod @Replaceable List<T> list) {
+    public static <T extends @MustCallUnknown Comparable<? super T>> void sort(@IteratorPolyMod @Replaceable List<T> list) {
         list.sort(null);
     }
 
@@ -218,7 +218,7 @@ public class Collections {
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     @SideEffectsOnly("#1")
-    public static <T> void sort(@IteratorPolyMod @Replaceable List<T> list, @Nullable Comparator<? super T> c) {
+    public static <T extends @MustCallUnknown Object> void sort(@IteratorPolyMod @Replaceable List<T> list, @Nullable Comparator<? super T> c) {
         list.sort(c);
     }
 
@@ -254,8 +254,8 @@ public class Collections {
      *         integers), or the search key is not mutually comparable
      *         with the elements of the list.
      */
-    public static <T>
-    int binarySearch(@MaybeModifiable List<? extends Comparable<? super T>> list, T key) {
+    public static <T extends @MustCallUnknown Object>
+    int binarySearch(@MaybeModifiable List<? extends @MustCallUnknown Comparable<? super T>> list, T key) {
         if (list instanceof RandomAccess || list.size()<BINARYSEARCH_THRESHOLD)
             return Collections.indexedBinarySearch(list, key);
         else
@@ -360,7 +360,7 @@ public class Collections {
      *         elements of the list using this comparator.
      */
     @SuppressWarnings("unchecked")
-    public static <T> int binarySearch(@MaybeModifiable List<? extends T> list, T key, @Nullable Comparator<? super T> c) {
+    public static <T extends @MustCallUnknown Object> int binarySearch(@MaybeModifiable List<? extends T> list, T key, @Nullable Comparator<? super T> c) {
         if (c==null)
             return binarySearch((List<? extends Comparable<? super T>>) list, key);
 
@@ -6234,7 +6234,7 @@ public class Collections {
      * @see Comparable
      */
     @SuppressWarnings("unchecked")
-    public static <T> Comparator<T> reverseOrder() {
+    public static <T extends @MustCallUnknown Object> Comparator<T> reverseOrder() {
         return (Comparator<T>) ReverseComparator.REVERSE_ORDER;
     }
 
@@ -6291,7 +6291,7 @@ public class Collections {
      * @since 1.5
      */
     @SuppressWarnings("unchecked")
-    public static <T> Comparator<T> reverseOrder(@Nullable Comparator<T> cmp) {
+    public static <T extends @MustCallUnknown Object> Comparator<T> reverseOrder(@Nullable Comparator<T> cmp) {
         if (cmp == null) {
             return (Comparator<T>) ReverseComparator.REVERSE_ORDER;
         } else if (cmp == ReverseComparator.REVERSE_ORDER) {

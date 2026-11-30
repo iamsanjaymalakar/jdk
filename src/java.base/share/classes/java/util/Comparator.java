@@ -26,6 +26,7 @@
 package java.util;
 
 import org.checkerframework.checker.lock.qual.GuardSatisfied;
+import org.checkerframework.checker.mustcall.qual.MustCallUnknown;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Pure;
@@ -124,7 +125,7 @@ import java.util.Comparators;
 "arguments, while maintaining the requirements for an equivalence relation.\""})
 @AnnotatedFor({"lock", "nullness", "index"})
 @FunctionalInterface
-public interface Comparator<T> {
+public interface Comparator<T extends @MustCallUnknown Object> {
     /**
      * Compares its two arguments for order.  Returns a negative integer,
      * zero, or a positive integer as the first argument is less than, equal
@@ -360,7 +361,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @Pure
-    public static <T extends Comparable<? super T>> Comparator<T> reverseOrder() {
+    public static <T extends @MustCallUnknown Comparable<? super T>> Comparator<T> reverseOrder() {
         return Collections.reverseOrder();
     }
 
@@ -379,7 +380,7 @@ public interface Comparator<T> {
      */
     @Pure
     @SuppressWarnings("unchecked")
-    public static <T extends Comparable<@NonNull ? super @NonNull T>> Comparator<T> naturalOrder() {
+    public static <T extends @MustCallUnknown Comparable<@NonNull ? super @NonNull T>> Comparator<T> naturalOrder() {
         return (Comparator<T>) Comparators.NaturalOrderComparator.INSTANCE;
     }
 
@@ -401,7 +402,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T> Comparator<@Nullable T> nullsFirst(@Nullable Comparator<? super T> comparator) {
+    public static <T extends @MustCallUnknown Object> Comparator<@Nullable T> nullsFirst(@Nullable Comparator<? super T> comparator) {
         return new Comparators.NullComparator<>(true, comparator);
     }
 
@@ -423,7 +424,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T> Comparator<@Nullable T> nullsLast(@Nullable Comparator<? super T> comparator) {
+    public static <T extends @MustCallUnknown Object> Comparator<@Nullable T> nullsLast(@Nullable Comparator<? super T> comparator) {
         return new Comparators.NullComparator<>(false, comparator);
     }
 
@@ -455,7 +456,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T, U> Comparator<T> comparing(
+    public static <T extends @MustCallUnknown Object, U> Comparator<T> comparing(
             Function<? super T, ? extends U> keyExtractor,
             Comparator<? super U> keyComparator)
     {
@@ -491,7 +492,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T, U extends Comparable<? super U>> Comparator<T> comparing(
+    public static <T extends @MustCallUnknown Object, U extends Comparable<? super U>> Comparator<T> comparing(
             Function<? super T, ? extends U> keyExtractor)
     {
         Objects.requireNonNull(keyExtractor);
@@ -515,7 +516,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T> Comparator<T> comparingInt(ToIntFunction<? super T> keyExtractor) {
+    public static <T extends @MustCallUnknown Object> Comparator<T> comparingInt(ToIntFunction<? super T> keyExtractor) {
         Objects.requireNonNull(keyExtractor);
         return (Comparator<T> & Serializable)
             (c1, c2) -> Integer.compare(keyExtractor.applyAsInt(c1), keyExtractor.applyAsInt(c2));
@@ -537,7 +538,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static <T> Comparator<T> comparingLong(ToLongFunction<? super T> keyExtractor) {
+    public static <T extends @MustCallUnknown Object> Comparator<T> comparingLong(ToLongFunction<? super T> keyExtractor) {
         Objects.requireNonNull(keyExtractor);
         return (Comparator<T> & Serializable)
             (c1, c2) -> Long.compare(keyExtractor.applyAsLong(c1), keyExtractor.applyAsLong(c2));
@@ -559,7 +560,7 @@ public interface Comparator<T> {
      * @since 1.8
      */
     @SideEffectFree
-    public static<T> Comparator<T> comparingDouble(ToDoubleFunction<? super T> keyExtractor) {
+    public static<T extends @MustCallUnknown Object> Comparator<T> comparingDouble(ToDoubleFunction<? super T> keyExtractor) {
         Objects.requireNonNull(keyExtractor);
         return (Comparator<T> & Serializable)
             (c1, c2) -> Double.compare(keyExtractor.applyAsDouble(c1), keyExtractor.applyAsDouble(c2));
